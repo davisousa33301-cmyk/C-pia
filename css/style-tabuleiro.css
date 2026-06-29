@@ -1,0 +1,513 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    min-height:100vh;
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    linear-gradient(
+        rgba(2, 10, 25, 0.358),
+        rgba(0,20,40,0.75)
+    ),
+    url("../img/jogo/img_fundo.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    color:rgb(255, 255, 255);
+
+    padding:30px;
+
+    overflow:hidden;
+}
+
+h1{
+
+    font-size:4rem;
+
+    margin-bottom:25px;
+
+    color:#ffe066;
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+    text-shadow:
+    0 0 10px #ffe066,
+    0 0 20px #ffe066,
+    0 0 40px #ffd43b,
+    0 0 60px #ffd43b;
+}
+
+.info-container{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin-bottom:25px;
+}
+
+h2{
+
+    min-width:250px;
+
+    padding:12px 18px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+    0 0 15px rgba(255,255,255,0.08);
+
+    font-size:1rem;
+}
+
+span{
+
+    color:#ffe066;
+
+    font-weight:700;
+}
+
+#areaVidas{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:12px;
+
+    border-radius:15px;
+
+    background:rgba(255,224,102,0.08);
+
+    border:1px solid rgba(255,224,102,0.3);
+}
+
+#vidasTabela{
+
+    border-collapse: separate;
+
+    border-spacing: 8px;
+}
+
+#vidasTabela img{
+
+    width:40px;
+
+    height:40px;
+
+    transition:0.3s;
+
+    filter:
+    drop-shadow(0 0 8px gold);
+}
+
+#vidasTabela img:hover{
+
+    transform:scale(1.2);
+}
+
+#tabuleiro{
+
+    border-collapse:collapse;
+
+    border:6px solid #8b5e34;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 0 30px rgba(255,224,102,0.25),
+    0 15px 40px rgba(0,0,0,0.5);
+
+    background:
+    rgba(255,255,255,0.05);
+}
+
+#tabuleiro td{
+
+    width:55px;
+    height:55px;
+
+    border:1px solid rgba(255,255,255,0.12);
+
+    transition:.25s;
+}
+
+#tabuleiro td:hover{
+
+    cursor:pointer;
+
+    transform:scale(1.08);
+
+    z-index:10;
+
+    box-shadow:
+    inset 0 0 20px rgba(255,224,102,0.8),
+    0 0 10px rgba(255,224,102,0.5);
+}
+
+#tabuleiro img{
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    display:block;
+}
+
+button{
+
+    margin-top:20px;
+
+    padding:14px 35px;
+
+    border:none;
+
+    border-radius:30px;
+
+    font-size:1rem;
+
+    font-weight:700;
+
+    color:#002b36;
+
+    background:
+    linear-gradient(
+        135deg,
+        #fff3bf,
+        #ffd43b
+    );
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+    0 0 20px rgba(255,224,102,0.5);
+}
+
+button:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 30px rgba(255,224,102,0.9);
+}
+
+button:active{
+
+    transform:scale(.95);
+}
+
+#overlay{
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.85);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+
+    backdrop-filter: blur(6px);
+}
+
+#janelaFinal{
+
+    width: 500px;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    background:
+    linear-gradient(
+        180deg,
+        rgba(20,40,80,0.98),
+        rgba(10,20,40,0.98)
+    );
+
+    border: 4px solid #ffe066;
+
+    box-shadow:
+    0 0 25px rgba(255,224,102,0.5),
+    0 0 50px rgba(255,224,102,0.3);
+
+    animation: aparecer 0.5s ease;
+}
+
+#textoFinal{
+
+    font-size: 3rem;
+
+    font-weight: bold;
+
+    color: #ffe066;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+    0 0 10px rgba(255,224,102,0.8),
+    0 0 20px rgba(255,224,102,0.6);
+}
+
+#janelaFinal p{
+
+    color: white;
+
+    font-size: 1.1rem;
+
+    margin-bottom: 25px;
+}
+
+#janelaFinal button{
+
+    padding: 14px 35px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ffe066,
+        #ffca3a
+    );
+
+    color: #0d1b2a;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#janelaFinal button:hover{
+
+    transform: scale(1.08);
+
+    box-shadow:
+    0 0 20px rgba(255,224,102,0.8);
+}
+
+@keyframes aparecer{
+
+    from{
+
+        opacity: 0;
+
+        transform:
+        scale(0.7)
+        translateY(-30px);
+    }
+
+    to{
+
+        opacity: 1;
+
+        transform:
+        scale(1)
+        translateY(0);
+    }
+}
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+    radial-gradient(
+        circle at 20% 20%,
+        rgba(255,255,255,0.15),
+        transparent 2%
+    ),
+    radial-gradient(
+        circle at 70% 30%,
+        rgba(255,224,102,0.2),
+        transparent 2%
+    ),
+    radial-gradient(
+        circle at 40% 80%,
+        rgba(255,255,255,0.12),
+        transparent 2%
+    );
+
+    animation: brilho 8s infinite linear;
+}
+
+@keyframes brilho{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-40px);
+    }
+}
+
+@media(max-width:900px){
+
+    h1{
+        font-size:2.8rem;
+    }
+
+    #tabuleiro td,
+    #tabuleiro img{
+
+        width:42px;
+        height:42px;
+    }
+
+    h2{
+        min-width:200px;
+    }
+}
+
+@media(max-width:600px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    #tabuleiro td,
+    #tabuleiro img{
+
+        width:32px;
+        height:32px;
+    }
+
+    #janelaFinal{
+        width:90%;
+    }
+}
+
+.painel{
+
+    position: fixed;
+
+    left: 25px;
+    top: 140px;
+
+    width: 300px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: rgba(0,0,0,0.45);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+    0 0 25px rgba(0,0,0,0.4);
+}
+
+h2{
+
+    width: 100%;
+
+    padding: 14px;
+
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    box-shadow:
+    0 0 15px rgba(255,255,255,0.08);
+
+    font-size: 1rem;
+
+    text-align: left;
+}
+
+h1{
+
+    font-size: 3rem;
+
+    margin-bottom: 30px;
+
+    color: #ffe066;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    text-shadow:
+    0 0 5px rgba(255,224,102,0.5),
+    0 0 10px rgba(255,224,102,0.4);
+
+    border-bottom: 2px solid rgba(255,224,102,0.4);
+
+    padding-bottom: 10px;
+}
+
+#btnNovoJogo{
+
+    width:100%;
+
+    margin-top:10px;
+}

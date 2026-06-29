@@ -1,0 +1,174 @@
+/*tirando as margens padrões do navegador e colocando a fonte para a página inteira*/
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Montserrat', serif;
+}
+
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+}
+
+
+/*configurando o fundo*/
+.video-fundo{
+    position:fixed;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+
+.audio{
+    position:absolute;
+    top:20px;
+    left:20px;
+    color:aliceblue;
+    background-color:rgb(33,141,249);
+    width:50px;
+    height:25px;
+    border:none;
+    border-radius:10px;
+}
+
+
+/*ajustando os elementos da página*/
+.elementos{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+
+/*título responsivo*/
+.titulo{
+    width:min(80vw,1000px);
+}
+
+
+/*personagens*/
+.luffy,
+.zoro{
+    width:min(8vw,70px);
+    height:auto;
+    position:absolute;
+    bottom:40px;
+}
+
+
+.luffy{
+    top: 77vh;
+    left:30vw;
+}
+
+
+.zoro{
+    right:28vw;
+}
+
+
+
+/*botões*/
+.botoes{
+    display:flex;
+    gap:clamp(20px,5vw,80px);
+    margin-top:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+
+/*botões estilizados*/
+.b{
+    width:min(80vw,300px);
+    height:60px;
+    border:3px solid rgb(23,75,219);
+    border-radius:40px;
+    background:rgba(255,255,255,0.532);
+    letter-spacing:1px;
+    font-size:clamp(18px,3vw,24px);
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+
+/*efeito hover*/
+button:hover{
+    background:rgba(255,255,255,0.75);
+    transform:scale(1.05);
+}
+
+
+
+/* CELULAR */
+@media(max-width:600px){
+
+    body{
+        overflow:auto;
+    }
+
+
+    .titulo{
+        width:90vw;
+        margin-bottom:30px;
+    }
+
+
+    .botoes{
+        flex-direction:column;
+        gap:20px;
+    }
+
+
+    .b{
+        width:85vw;
+        height:55px;
+    }
+
+
+    .luffy{
+        top: 400px;
+        width:60px;
+        left:50px;
+        bottom:10px;
+    }
+
+
+    .zoro{
+        top: 490px;
+        width:60px;
+        right:40px;
+        bottom:10px;
+    }
+
+}
+
+
+/* TABLET */
+@media(min-width:601px) and (max-width:1000px){
+
+    .luffy{
+        top: 71vh;
+        left:20vw;
+    }
+
+
+    .zoro{
+        top: 73vh;
+        right:20vw;
+    }
+
+
+    .titulo{
+        width:85vw;
+    }
+
+}
