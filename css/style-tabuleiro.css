@@ -8,12 +8,12 @@ body{
 
     min-height:100vh;
 
-    font-family:'Poppins',sans-serif;
+    font-family:"Orbitron",sans-serif;
 
     background:
     linear-gradient(
-        rgba(2, 10, 25, 0.358),
-        rgba(0,20,40,0.75)
+        rgba(2,10,25,.35),
+        rgba(0,20,40,.75)
     ),
     url("../img/jogo/img_fundo.jpg");
 
@@ -25,31 +25,31 @@ body{
     display:flex;
     flex-direction:column;
     align-items:center;
-
-    color:rgb(255, 255, 255);
-
-    padding:30px;
-
-    overflow:hidden;
+    padding: 10px;
+    overflow-x:hidden;
 }
 
-h1{
+#areaJogo{
+    width:100%;
 
-    font-size:4rem;
+    max-width:1400px;
 
-    margin-bottom:25px;
+    display:flex;
 
-    color:#ffe066;
+    justify-content:space-between;
 
-    text-transform:uppercase;
+    align-items:flex-start;
 
-    letter-spacing:4px;
+}
 
-    text-shadow:
-    0 0 10px #ffe066,
-    0 0 20px #ffe066,
-    0 0 40px #ffd43b,
-    0 0 60px #ffd43b;
+#titulo{
+    display:block;
+
+    width:600px;
+
+    max-width:90vw;
+
+    margin:0 auto 20px auto;
 }
 
 .info-container{
@@ -67,27 +67,23 @@ h1{
 
 h2{
 
-    min-width:250px;
+    width:100%;
 
-    padding:12px 18px;
-
-    border-radius:15px;
-
-    background:rgba(255,255,255,0.08);
-
-    backdrop-filter:blur(12px);
-
-    border:1px solid rgba(255,255,255,0.15);
-
-    box-shadow:
-    0 0 15px rgba(255,255,255,0.08);
+    padding:15px;
 
     font-size:1rem;
+
+    font-family:'Times New Roman', Times, serif;
+    background:#196ea0ba;
+
+    border:2px solid rgb(0, 0, 0);
+
+    color:white;
 }
 
 span{
 
-    color:#ffe066;
+    color:#efeee4;
 
     font-weight:700;
 }
@@ -102,11 +98,12 @@ span{
 
     padding:12px;
 
-    border-radius:15px;
+    margin-bottom: 20px;
+    
+    border-radius:5px;
 
-    background:rgba(255,224,102,0.08);
-
-    border:1px solid rgba(255,224,102,0.3);
+    border:2px solid rgb(0, 0, 0);
+    
 }
 
 #vidasTabela{
@@ -125,30 +122,26 @@ span{
     transition:0.3s;
 
     filter:
-    drop-shadow(0 0 8px gold);
-}
-
-#vidasTabela img:hover{
-
-    transform:scale(1.2);
+    drop-shadow(0 0 8px rgb(0, 0, 0));
 }
 
 #tabuleiro{
+     margin-top:0;
+
+    margin-left:40px;
 
     border-collapse:collapse;
 
-    border:6px solid #8b5e34;
+    background-image:url("../img/jogo/1.png");
 
-    border-radius:20px;
+    background-size:cover;
 
-    overflow:hidden;
+    background-position:center;
+
+    border:2px solid black;
 
     box-shadow:
-    0 0 30px rgba(255,224,102,0.25),
-    0 15px 40px rgba(0,0,0,0.5);
-
-    background:
-    rgba(255,255,255,0.05);
+        0 0 35px rgba(0,0,0,.5);
 }
 
 #tabuleiro td{
@@ -156,22 +149,9 @@ span{
     width:55px;
     height:55px;
 
-    border:1px solid rgba(255,255,255,0.12);
+    border:1px solid #000000;
 
     transition:.25s;
-}
-
-#tabuleiro td:hover{
-
-    cursor:pointer;
-
-    transform:scale(1.08);
-
-    z-index:10;
-
-    box-shadow:
-    inset 0 0 20px rgba(255,224,102,0.8),
-    0 0 10px rgba(255,224,102,0.5);
 }
 
 #tabuleiro img{
@@ -203,8 +183,8 @@ button{
     background:
     linear-gradient(
         135deg,
-        #fff3bf,
-        #ffd43b
+        #ff0000,
+        #002fff
     );
 
     cursor:pointer;
@@ -238,7 +218,7 @@ button:active{
     width: 100%;
     height: 100%;
 
-    background: rgba(0,0,0,0.85);
+    background: rgba(0, 0, 0, 0.584);
 
     display: none;
 
@@ -247,7 +227,7 @@ button:active{
 
     z-index: 9999;
 
-    backdrop-filter: blur(6px);
+    backdrop-filter: black(3px);
 }
 
 #janelaFinal{
@@ -256,22 +236,21 @@ button:active{
 
     padding: 40px;
 
-    border-radius: 25px;
+    border-radius: 5px;
 
     text-align: center;
 
     background:
     linear-gradient(
-        180deg,
-        rgba(20,40,80,0.98),
-        rgba(10,20,40,0.98)
+        80deg,
+        rgba(57, 130, 207, 0.98),
+        rgba(25, 74, 148, 0.98)
     );
 
-    border: 4px solid #ffe066;
+    border: 3px solid #ffffff;
 
     box-shadow:
-    0 0 25px rgba(255,224,102,0.5),
-    0 0 50px rgba(255,224,102,0.3);
+    0 0 25px rgba(20, 80, 129, 0.5);
 
     animation: aparecer 0.5s ease;
 }
@@ -282,18 +261,16 @@ button:active{
 
     font-weight: bold;
 
-    color: #ffe066;
+    color: #ffffff;
 
     margin-bottom: 25px;
-
-    text-shadow:
-    0 0 10px rgba(255,224,102,0.8),
-    0 0 20px rgba(255,224,102,0.6);
 }
 
 #janelaFinal p{
 
     color: white;
+    
+    font-family: 'Times New Roman', Times, serif;
 
     font-size: 1.1rem;
 
@@ -304,7 +281,7 @@ button:active{
 
     padding: 14px 35px;
 
-    border: none;
+    border: 1px solid #ffffff;
 
     border-radius: 30px;
 
@@ -315,11 +292,11 @@ button:active{
     background:
     linear-gradient(
         135deg,
-        #ffe066,
-        #ffca3a
+        #cb261d,
+        #a8251e
     );
 
-    color: #0d1b2a;
+    color: #020508;
 
     cursor: pointer;
 
@@ -331,7 +308,7 @@ button:active{
     transform: scale(1.08);
 
     box-shadow:
-    0 0 20px rgba(255,224,102,0.8);
+    0 0 20px rgba(32, 147, 192, 0.8);
 }
 
 @keyframes aparecer{
@@ -382,127 +359,86 @@ body::before{
         transparent 2%
     );
 
-    animation: brilho 8s infinite linear;
 }
 
-@keyframes brilho{
 
-    from{
-        transform:translateY(0);
+@media(max-width:1100px){
+      body{
+
+        overflow:auto;
     }
 
-    to{
-        transform:translateY(-40px);
+    #areaJogo{
+
+        flex-direction:column;
+
+        align-items:center;
+
+        gap:30px;
+    }
+
+    #tabuleiro{
+
+        margin-left:0;
+    }
+
+    .painel{
+
+        width:90%;
+
+        max-width:500px;
     }
 }
 
-@media(max-width:900px){
+@media(max-width:700px){
 
-    h1{
-        font-size:2.8rem;
+    #titulo{
+
+        width:300px;
     }
 
-    #tabuleiro td,
+    #tabuleiro td{
+
+        width:34px;
+        height:34px;
+    }
+
     #tabuleiro img{
 
-        width:42px;
-        height:42px;
+        width:34px;
+        height:34px;
     }
 
-    h2{
-        min-width:200px;
-    }
-}
+    .painel{
 
-@media(max-width:600px){
-
-    h1{
-        font-size:2rem;
-    }
-
-    #tabuleiro td,
-    #tabuleiro img{
-
-        width:32px;
-        height:32px;
+        width:100%;
     }
 
     #janelaFinal{
-        width:90%;
+
+        width:95%;
     }
 }
 
 .painel{
 
-    position: fixed;
+    width:380px;
 
-    left: 25px;
-    top: 140px;
+    display:flex;
 
-    width: 300px;
+    flex-direction:column;
 
-    display: flex;
-    flex-direction: column;
+    gap:15px;
 
-    gap: 12px;
+    padding:20px;
 
-    padding: 20px;
+    backdrop-filter:blur(10px);
 
-    border-radius: 20px;
+    border-radius:5px;
 
-    background: rgba(0,0,0,0.45);
+    border:1px solid rgba(0, 0, 0, 0.814);
 
-    backdrop-filter: blur(12px);
-
-    border: 1px solid rgba(255,255,255,0.15);
-
-    box-shadow:
-    0 0 25px rgba(0,0,0,0.4);
-}
-
-h2{
-
-    width: 100%;
-
-    padding: 14px;
-
-    border-radius: 15px;
-
-    background: rgba(255,255,255,0.08);
-
-    backdrop-filter: blur(10px);
-
-    border: 1px solid rgba(255,255,255,0.15);
-
-    box-shadow:
-    0 0 15px rgba(255,255,255,0.08);
-
-    font-size: 1rem;
-
-    text-align: left;
-}
-
-h1{
-
-    font-size: 3rem;
-
-    margin-bottom: 30px;
-
-    color: #ffe066;
-
-    font-weight: 700;
-
-    letter-spacing: 2px;
-
-    text-transform: uppercase;
-
-    text-shadow:
-    0 0 5px rgba(255,224,102,0.5),
-    0 0 10px rgba(255,224,102,0.4);
-
-    border-bottom: 2px solid rgba(255,224,102,0.4);
-
-    padding-bottom: 10px;
+    box-shadow:0 0 20px rgba(0, 0, 0, 0.4);
 }
 
 #btnNovoJogo{

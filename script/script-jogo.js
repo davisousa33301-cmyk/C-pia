@@ -16,6 +16,16 @@ let pontos_perdidos;
 let min_bombas;
 
 /* Declaração de variáveis, para que sejam usadas no código todo */
+const somBarco = new Audio("../audios/jogo/somBarco.mp3");
+const somAgua = new Audio("../audios/jogo/somAgua.mp3");
+const somBomba = new Audio("../audios/jogo/somBomba.mp3");
+const somVitoria = new Audio("../audios/jogo/vitoria.mp3");
+const somDerrota = new Audio("../audios/jogo/derrota.mp3");
+somBarco.volume = 0.5;
+somAgua.volume = 0.4;
+somBomba.volume =0.3; 
+somVitoria.volume = 0.5;
+somDerrota.volume = 0.5;
 
 if (nivel === "facil") 
 {
@@ -24,12 +34,12 @@ if (nivel === "facil")
     qtd_barco2 = 10;
     qtd_barco3 = 10;
 
-    qtd_bombas = 10;
-    qtd_ondas = 45;
+    qtd_bombas = 15;
+    qtd_ondas = 55;
     vidas = 7;
     vidas_iniciais = 7;
     pontos_perdidos = 5;
-    min_bombas = 5;
+    min_bombas = 2;
 
 }
 
@@ -62,7 +72,7 @@ else
     vidas = 3;
     vidas_iniciais = 3;
     pontos_perdidos = 15;
-    min_bombas = 1;
+    min_bombas = 3;
 }
 
 let pontos = 0;
@@ -93,7 +103,7 @@ for(let i=0;i<qtd_bombas;i++){
 }
 
 for(let i=0;i<qtd_ondas;i++){
-    itens.push("onda");
+    itens.push("x");
 }
 // embaralhamento dos itens do vetor
 for(let i = itens.length - 1; i > 0; i--){
@@ -126,7 +136,7 @@ for(let i = 0; i < 10; i++){
 
         let celula = document.createElement("td");
 
-        celula.innerHTML = `<img src = "../img/jogo/teste.jpeg">`;
+        celula.innerHTML = `<img src = "../img/jogo/5.png">`;
         let imgCorrespondente = matriz[i][j];
         celula.id = "c" + i + "_" + j;
         celula.addEventListener("click", function() {
@@ -144,26 +154,36 @@ for(let i = 0; i < 10; i++){
             celula.innerHTML =`<img src="../img/jogo/${imgCorrespondente}.png">`;
 
             if(imgCorrespondente === "barco1"){
+                somBarco.currentTime = 0;
+                somBarco.play();
                 pontos += 10;
                 barcosEncontrados++;
                 
             }
 
             else if(imgCorrespondente === "barco2"){
+                somBarco.currentTime = 0;
+                somBarco.play();
                 pontos += 20;
                 barcosEncontrados++;
             }
 
             else if(imgCorrespondente === "barco3"){
+                somBarco.currentTime = 0;
+                somBarco.play();
                 pontos += 30;
                 barcosEncontrados++;
             }
 
-            else if(imgCorrespondente === "onda"){
+            else if(imgCorrespondente === "x"){
                 pontos += 0;
+                somAgua.currentTime = 0;
+                somAgua.play();
             }
 
             else if(imgCorrespondente === "bomba"){
+                somBomba.currentTime = 0;
+                somBomba.play();
                 pontos = Math.max(0, pontos - pontos_perdidos);
                 bombasEncontradas++;
                 if(bombasEncontradas >= min_bombas){
@@ -178,10 +198,20 @@ for(let i = 0; i < 10; i++){
             if(barcosEncontrados >= qtd_barco1 + qtd_barco2 + qtd_barco3){
                 revelarTabuleiro();
             jogoEncerrado = true;
+            somVitoria.play().then(() => {
+                console.log("Tocou!");
+            }).catch((erro) => {
+                console.log("Erro:", erro);
+            });
             mostrarFimJogo("Você venceu!");
             }else if(vidas <= 0){
                 revelarTabuleiro();
                 jogoEncerrado = true;
+                somDerrota.play().then(() => {
+                    console.log("Tocou!");
+                }).catch((erro) => {
+                    console.log("Erro:", erro);
+                });
                 mostrarFimJogo("Game Over!");
             }
         });
@@ -240,11 +270,10 @@ function atualizarVidas(){
 
 function mostrarFimJogo(msg){
 
-    document.getElementById("textoFinal")
-    .innerHTML = msg;
-
-    document.getElementById("overlay")
-    .style.display = "block";
+    document.getElementById("textoFinal").innerHTML = msg;
+    setTimeout(function() {
+        document.getElementById("overlay").style.display = "flex";
+    }, 2000);
 }
 
 function revelarTabuleiro(){

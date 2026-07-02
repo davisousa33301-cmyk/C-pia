@@ -22,7 +22,7 @@ body{
     z-index:-1;
 }
 
-
+/*estilizando e posicionando o botão do áudio*/
 .audio{
     position:absolute;
     top:20px;
@@ -47,15 +47,16 @@ body{
 }
 
 
-/*título responsivo*/
+/*deixando o título responsivo*/
 .titulo{
     width:min(80vw,1000px);
 }
 
 
-/*personagens*/
-.luffy,
-.zoro{
+/*definindo o tamanho e posicionando os bonecos*/
+.luffy{
+    top: 77vh;
+    left:30vw;
     width:min(8vw,70px);
     height:auto;
     position:absolute;
@@ -63,14 +64,12 @@ body{
 }
 
 
-.luffy{
-    top: 77vh;
-    left:30vw;
-}
-
-
 .zoro{
     right:28vw;
+    width:min(8vw,70px);
+    height:auto;
+    position:absolute;
+    bottom:40px;
 }
 
 
@@ -85,7 +84,7 @@ body{
 }
 
 
-/*botões estilizados*/
+/*definindo o tamanho e estilizando os botões*/
 .b{
     width:min(80vw,300px);
     height:60px;
@@ -100,7 +99,7 @@ body{
 }
 
 
-/*efeito hover*/
+/*efeito quando passar o mouse em cima dos botões*/
 button:hover{
     background:rgba(255,255,255,0.75);
     transform:scale(1.05);
@@ -108,7 +107,7 @@ button:hover{
 
 
 
-/* CELULAR */
+/*responsivo para celular*/
 @media(max-width:600px){
 
     body{
@@ -152,7 +151,7 @@ button:hover{
 }
 
 
-/* TABLET */
+/*responsivo para tablet*/
 @media(min-width:601px) and (max-width:1000px){
 
     .luffy{
